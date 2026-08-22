@@ -1,0 +1,28 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*
+secrets*
+*token*
+
+# Runtime and logs
+*.log
+logs/
+node_modules/
+.n8n/
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# n8n execution exports and temporary files
+executions/
+tmp/
+temp/
+*.bak
