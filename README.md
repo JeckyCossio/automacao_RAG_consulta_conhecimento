@@ -4,10 +4,6 @@ Automação em dois workflows do n8n para alimentar e consultar uma base de conh
 
 O projeto demonstra como manter conhecimento interno pesquisável sem enviar toda a documentação ao modelo em cada pergunta: o RAG recupera apenas os trechos mais relevantes da base e os fornece ao agente como contexto.
 
-## Demonstração
-
-![Demonstração do sistema RAG](images/demo.gif)
-
 ## Visão geral dos workflows
 
 ![Workflows de alimentação e consulta](images/workflow-overview.png)
@@ -75,10 +71,7 @@ flowchart TD
 
 ## Configuração
 
-Os arquivos públicos não contêm credenciais nem IDs vinculados a contas. Antes de importar, crie suas credenciais no n8n e substitua:
-
-- `YOUR_PINECONE_INDEX`
-- `YOUR_GOOGLE_DRIVE_FOLDER_ID`
+Os arquivos públicos não contêm credenciais nem IDs vinculados a contas. Antes de importar, crie suas credenciais no n8n e substitua nos campos adequados.
 
 O passo a passo completo está em [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md).
 
@@ -89,25 +82,14 @@ O passo a passo completo está em [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md).
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── CHANGELOG.md
-├── SECURITY.md
 ├── workflow/
 │   ├── alimentacao-base-rag-n8n.json
 │   └── consulta-conhecimento-n8n.json
 ├── images/
 │   ├── workflow-overview.png
-│   └── demo.gif
 └── docs/
     └── CONFIGURACAO.md
 ```
-
-## Segurança e privacidade
-
-- Credenciais, webhooks, IDs de instância e IDs privados não são publicados.
-- Os workflows importados exigem que cada usuário configure suas próprias credenciais e recursos.
-- Não envie políticas confidenciais, dados pessoais ou segredos para uma implantação sem controle de acesso.
-- Antes do uso em produção, defina retenção, autorização, registro de acesso e tratamento de dados conforme a LGPD e as regras da organização.
-- Consulte também [SECURITY.md](SECURITY.md).
 
 ## Limitações atuais
 
@@ -118,16 +100,6 @@ O passo a passo completo está em [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md).
 - O suporte a formatos depende do `Default Data Loader` disponível na versão do n8n.
 - A memória do agente é um buffer simples e não é uma memória persistente de longo prazo.
 - O fluxo de imagem espera uma das resoluções fornecidas pelo Telegram antes de executar a extração multimodal.
-
-## Melhorias futuras
-
-- Restringir os bots a usuários autorizados.
-- Adicionar fila, tratamento de erro, retentativas e alertas operacionais.
-- Registrar a origem, a versão e a data de cada documento nos metadados do vetor.
-- Implementar deduplicação e reindexação controlada.
-- Separar áreas da empresa com namespaces e filtros de acesso.
-- Exibir as fontes utilizadas na resposta.
-- Adicionar uma etapa de confirmação antes de indexar conteúdo.
 
 ## Licença
 
